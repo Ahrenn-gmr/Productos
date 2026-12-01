@@ -29,5 +29,26 @@ namespace Productos
 			// TODO: Add constructor code after the InitializeComponent() call.
 			//
 		}
+		
+		void BtnIniciarSesionClick(object sender, EventArgs e)
+		{
+			string usuario, contrasena;
+			usuario = "cbtis";
+			contrasena = "cbtis";
+			if(txtUsuario.Text == usuario && txtContrasena.Text == contrasena)
+			{
+				CRUDS Pantalla2 = new CRUDS();
+				Pantalla2.Show();
+				this.Hide();
+			}
+			else
+			{
+				MessageBox.Show("Los datos introducidos NO son correctos. Intente con datos validos de Inicio de Sesion", "Error de Validacion de Datos", MessageBoxButtons.OK, MessageBoxIcon.Error);
+				txtUsuario.Text = "";
+				txtContrasena.Text = "";
+				txtUsuario.Focus();
+				
+			}
+		}
 	}
 }
