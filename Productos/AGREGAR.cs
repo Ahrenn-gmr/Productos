@@ -17,6 +17,11 @@ namespace Productos
 	/// </summary>
 	public partial class AGREGAR : Form
 	{
+		public string ClaveProducto {get; set;}
+		public string NombreProducto { get; set; }
+		public decimal PrecioProducto { get; set; }
+		public int StockProducto { get; set; }
+		
 		public AGREGAR()
 		{
 			//
@@ -27,6 +32,33 @@ namespace Productos
 			//
 			// TODO: Add constructor code after the InitializeComponent() call.
 			//
+		}
+		
+		void BtnVolverClick(object sender, EventArgs e)
+		{
+			PRODUCTOS productospantalla = new PRODUCTOS();
+			productospantalla.Show();
+			this.Hide;
+		}
+		
+		void BtnGuardarCambiosClick(object sender, EventArgs e)
+		{
+			try
+			{
+				// Capturamos los datos de los 4 campos 
+				ClaveProducto = txtClave.Text; 
+				NombreProducto = txtNombreProducto.Text; 
+				PrecioProducto = Convert.ToDecimal(txtPrecio.Text);
+				StockProducto = Convert.ToInt32(txtStock.Text); 
+				//Indicamos éxito y cerramos 
+				this.DialogResult = DialogResult.OK;
+				this.Close();
+			} 
+			
+			catch (FormatException)
+			{
+				MessageBox.Show("Por favor, introduce un precio y un stock válidos (números).", "Error de formato", MessageBoxButtons.OK, MessageBoxIcon.Error); 
+			}
 		}
 	}
 }
