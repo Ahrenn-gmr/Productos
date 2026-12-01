@@ -28,5 +28,24 @@ namespace Productos
 			// TODO: Add constructor code after the InitializeComponent() call.
 			//
 		}
+		
+		void BtnProductosClick(object sender, EventArgs e)
+		{
+			PRODUCTOS p = new PRODUCTOS();
+			p.Show();
+			this.Hide();
+		}
+		
+		void SalirToolStripMenuItemClick(object sender, EventArgs e)
+		{
+			Application.Exit();
+		}
+		
+		void RegresarToolStripMenuItemClick(object sender, EventArgs e)
+		{
+			frmLOGIN f = new frmLOGIN();
+			f.Show();
+			this.Hide();
+		}
 	}
 }
